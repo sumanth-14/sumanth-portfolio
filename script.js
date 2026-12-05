@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initScrollSpy();
   initSmoothScroll();
+  initChatWidget();
 });
 
 /* ---- Theme ---- */
@@ -101,6 +102,107 @@ function initScrollSpy() {
 
   window.addEventListener('scroll', update, { passive: true });
   update();
+}
+
+/* ---- Chat Widget ---- */
+function initChatWidget() {
+  const toggle = document.getElementById('chatToggle');
+  const panel = document.getElementById('chatPanel');
+  const closeBtn = document.getElementById('chatClose');
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  const log = document.getElementById('chatMessages');
+  if (!toggle || !panel || !form) return;
+
+  const history = [];
+  let greeted = false;
+
+  function open() {
+    panel.classList.add('open');
+    toggle.setAttribute('aria-expanded', 'true');
+    if (!greeted) {
+      addMessage('assistant', "Hi, I'm Sumanth's portfolio assistant. Ask me about his experience, projects, or skills — or let me know if you'd like to leave him a message.");
+      greeted = true;
+    }
+    input.focus();
+  }
+
+  function close() {
+    panel.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function addMessage(role, text) {
+    const el = document.createElement('div');
+    el.className = `chat-msg ${role}`;
+    el.textContent = text;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  function addThinkingBubble() {
+    const el = document.createElement('div');
+    el.className = 'chat-msg assistant pending';
+    el.innerHTML = '<span class="chat-dots"><span></span><span></span><span></span></span>';
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+
+  toggle.addEventListener('click', open);
+  closeBtn?.addEventListener('click', close);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage('user', text);
+    history.push({ role: 'user', text });
+    input.value = '';
+
+    const bubble = addThinkingBubble();
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history })
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        bubble.className = 'chat-msg assistant';
+        bubble.textContent = data.error || "Something went wrong on my end — try again in a moment.";
+        return;
+      }
+
+      // Stream tokens as they arrive (lower time-to-first-token than waiting for the full reply).
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let reply = '';
+      let firstChunk = true;
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        reply += decoder.decode(value, { stream: true });
+        if (firstChunk) {
+          bubble.className = 'chat-msg assistant';
+          bubble.textContent = '';
+          firstChunk = false;
+        }
+        bubble.textContent = reply;
+        log.scrollTop = log.scrollHeight;
+      }
+
+      history.push({ role: 'assistant', text: reply });
+    } catch {
+      bubble.className = 'chat-msg assistant';
+      bubble.textContent = "Couldn't reach the server — check your connection and try again.";
+    }
+  });
 }
 
 /* ---- Smooth Scroll ---- */
