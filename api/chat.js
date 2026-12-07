@@ -32,12 +32,25 @@ FACTS:
 ${JSON.stringify(knowledge, null, 2)}`;
 }
 
+// Gemini returns 503/429 when its servers are transiently overloaded — Google's
+// own error text calls these "usually temporary", so a couple of short retries
+// clears most of them before we give up and show the user an apology.
+const RETRYABLE_STATUS = new Set([429, 503]);
+
+async function fetchWithRetry(url, options, retries = 2) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(url, options);
+    if (res.ok || attempt >= retries || !RETRYABLE_STATUS.has(res.status)) return res;
+    await new Promise(r => setTimeout(r, 500 * (attempt + 1)));
+  }
+}
+
 // Streams Gemini's SSE response, calling onText for each text delta as it arrives
 // (this is what actually lowers time-to-first-token on the client). Returns the
 // full text and any functionCall the model made, once the stream ends.
 async function streamGemini(contents, onText) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:streamGenerateContent?alt=sse&key=${process.env.GEMINI_API_KEY}`;
-  const res = await fetch(url, {
+  const res = await fetchWithRetry(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -155,8 +168,10 @@ module.exports = async function handler(req, res) {
     }
   } catch (err) {
     // Headers are already sent (status 200, streaming) by this point, so the
-    // best we can do is write a readable apology into the message itself.
-    res.write(`Sorry, something went wrong on my end (${err.message}). Please try again.`);
+    // best we can do is write a readable apology into the message itself —
+    // the real error goes to the server log instead of the visitor.
+    console.error('chat handler error:', err);
+    res.write("Sorry, I'm having trouble reaching the model right now — please try again in a moment.");
   }
 
   res.end();
