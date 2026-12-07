@@ -112,6 +112,8 @@ function initChatWidget() {
   const form = document.getElementById('chatForm');
   const input = document.getElementById('chatInput');
   const log = document.getElementById('chatMessages');
+  const nudge = document.getElementById('chatNudge');
+  const nudgeClose = document.getElementById('chatNudgeClose');
   if (!toggle || !panel || !form) return;
 
   const history = [];
@@ -120,6 +122,7 @@ function initChatWidget() {
   function open() {
     panel.classList.add('open');
     toggle.setAttribute('aria-expanded', 'true');
+    dismissNudge();
     if (!greeted) {
       addMessage('assistant', "Hi, I'm Sumanth's portfolio assistant. Ask me about his experience, projects, or skills — or let me know if you'd like to leave him a message.");
       greeted = true;
@@ -130,6 +133,29 @@ function initChatWidget() {
   function close() {
     panel.classList.remove('open');
     toggle.setAttribute('aria-expanded', 'false');
+  }
+
+  function dismissNudge() {
+    nudge?.classList.remove('visible');
+  }
+
+  // One-time proactive nudge so first-time visitors notice the chat exists —
+  // shown once per browser session, dismissed by opening chat, closing it, or a timeout.
+  if (nudge) {
+    try {
+      if (!sessionStorage.getItem('chatNudgeShown')) {
+        setTimeout(() => {
+          if (panel.classList.contains('open')) return;
+          nudge.hidden = false;
+          requestAnimationFrame(() => nudge.classList.add('visible'));
+          toggle.classList.add('pulse');
+          setTimeout(dismissNudge, 8000);
+        }, 2500);
+        sessionStorage.setItem('chatNudgeShown', '1');
+      }
+    } catch {}
+    nudge.addEventListener('click', open);
+    nudgeClose?.addEventListener('click', (e) => { e.stopPropagation(); dismissNudge(); });
   }
 
   function addMessage(role, text) {

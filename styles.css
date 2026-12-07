@@ -877,6 +877,58 @@ img { max-width: 100%; height: auto; display: block; }
 .chat-toggle:hover { transform: translateY(-2px); }
 .chat-toggle[aria-expanded="true"] { display: none; }
 
+.chat-toggle.pulse { animation: chat-toggle-pulse 1.8s ease-out 3; }
+@keyframes chat-toggle-pulse {
+  0% { box-shadow: var(--shadow-md), 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  70% { box-shadow: var(--shadow-md), 0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent); }
+  100% { box-shadow: var(--shadow-md), 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+}
+
+.chat-nudge {
+  position: fixed;
+  right: 16px;
+  bottom: 86px;
+  z-index: 59;
+  max-width: 230px;
+  background: var(--card);
+  border: var(--border) solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  padding: 12px 28px 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  cursor: pointer;
+}
+.chat-nudge.visible { opacity: 1; transform: translateY(0); }
+.chat-nudge::after {
+  content: '';
+  position: absolute;
+  right: 22px;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: var(--card);
+  border-right: var(--border) solid var(--edge);
+  border-bottom: var(--border) solid var(--edge);
+  transform: rotate(45deg);
+}
+.chat-nudge p { margin: 0; }
+.chat-nudge-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 .chat-panel {
   position: fixed;
   right: 20px;
