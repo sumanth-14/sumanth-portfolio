@@ -9,12 +9,12 @@ module.exports = {
   },
   experience: [
     {
-      company: 'Minnodi LLC', role: 'AI Engineer', dates: '2025 – present',
-      highlights: 'Ships healthcare portals with pgvector retrieval and Claude-generated clinical summaries for 1,500+ patient records.'
+      company: 'Minnodi LLC', role: 'AI Software Engineer', dates: 'Nov 2025 – Present',
+      highlights: 'Built a RAG pipeline on PostgreSQL and pgvector retrieving clinically relevant history from 1,500+ patient records, feeding Claude-generated pre-consultation summaries and saving doctors roughly 8 minutes per consult. Implemented role-based access control across 4 user roles (patient, doctor, nurse, admin) with separate portals for each. Built a six-agent proposal assistant on Microsoft Copilot and Power Automate for a public-sector client, centralizing a scattered SharePoint knowledge base and cutting proposal turnaround from 5 days to 2 across 8 proposals a month. Built a case management platform in FastAPI, Node.js, React, and TypeScript with an OpenAI-powered assistant retrieving and summarizing case history for 700+ clients.'
     },
     {
-      company: 'RSM US LLP', role: 'Software Engineer', dates: '2022 – 2024',
-      highlights: 'Owned an employee transportation platform serving 5,000+ employees across five offices.'
+      company: 'RSM US LLP', role: 'Software Engineer', dates: 'Aug 2022 – Jun 2024',
+      highlights: 'Owned design and Azure deployment of an employee transportation platform (React, TypeScript, Node.js, Express, Azure SQL) for 5,000+ employees across five offices, replacing email-based booking and saving 80+ admin hours per month. Engineered a role-based permissions API with 10 permission levels governing access for 1,000+ tax professionals across 1,000+ client accounts and 10 teams. Cut p95 latency from 480ms to 330ms on a shared permissions API used by 6 downstream microservices through backend refactoring and query tuning. Led a four-person internal applications team, mentoring three junior engineers.'
     },
     {
       company: 'Cognizant', role: 'Software Engineer', dates: 'Mar 2022 – Jul 2022',

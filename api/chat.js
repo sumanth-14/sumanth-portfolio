@@ -1,10 +1,13 @@
 const knowledge = require('./_knowledge');
 
 // gemini-3.8-flash defaults to extended "thinking" (600+ hidden tokens, 20-30s)
-// even with thinkingConfig.thinkingBudget:0. The lite model answers this kind
-// of grounded Q&A correctly, including tool calls, in under a second with no
-// thinking overhead — verified directly against the API before switching.
-const MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+// even with thinkingConfig.thinkingBudget:0. Lite models answer this kind of
+// grounded Q&A correctly, including tool calls, in under a second with no
+// thinking overhead. Use the rolling "-latest" alias rather than a pinned
+// version — gemini-3.1-flash-lite started consistently 503ing (deprecated/
+// overloaded) once Google moved newer versions forward; the alias always
+// points at whatever Google currently recommends, avoiding that recurrence.
+const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
 const MAX_MESSAGE_LEN = 1000;
 const MAX_HISTORY = 20;
 
