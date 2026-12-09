@@ -102,11 +102,14 @@
           <p class="exp-role">AI Software Engineer · Baltimore, MD</p>
           <ul class="exp-bullets">
             <li>Built a RAG pipeline on PostgreSQL and pgvector that retrieves clinically relevant history from <strong>1,500+ patient records</strong> and feeds Claude-generated pre-consultation summaries, saving doctors roughly <strong>8 minutes per consult</strong> based on clinician feedback.</li>
-            <li>Implemented role-based access control across <strong>4 user roles</strong> (patient, doctor, nurse, admin) with separate portals for each, ensuring clinical data visibility only to the right role.</li>
-            <li>Built a <strong>six-agent proposal assistant</strong> on Microsoft Copilot and Power Automate for a public-sector client, centralizing a scattered SharePoint knowledge base and cutting proposal turnaround from <strong>5 days to 2</strong> across 8 proposals a month.</li>
+            <li>Delivered a <strong>six-agent proposal assistant</strong> on Microsoft Copilot Studio and Power Automate over a public-sector client's SharePoint and Teams, cutting proposal turnaround from <strong>5 days to 2</strong> across 8 proposals a month.</li>
+            <li>Caught and fixed date errors, mixed-up patient history, and missing context in Claude-generated clinical summaries using <strong>Ragas faithfulness scoring</strong> and manual batch review, gating each release on faithfulness to the patient record.</li>
             <li>Built a case management platform in FastAPI, Node.js, React, and TypeScript, with an <strong>OpenAI-powered assistant</strong> using embeddings to retrieve and summarize case history for <strong>700+ clients</strong>.</li>
+            <li>Implemented role-based access control across <strong>4 user roles</strong> (patient, doctor, nurse, admin) with separate portals for each, ensuring clinical data visibility only to the right role.</li>
+            <li>Orchestrated agent-to-agent handoffs through the Microsoft Graph API, with file access checks on every handoff so agents could request data from one another safely.</li>
+            <li>Consolidated scattered paper and legacy patient records into a structured database, validating on dummy data before the client approved migration to real patient records.</li>
           </ul>
-          <p class="exp-tech">Claude API · OpenAI · pgvector · RAG · FastAPI · React · TypeScript · Microsoft Copilot · Power Automate</p>
+          <p class="exp-tech">Claude API · OpenAI · pgvector · RAG · FastAPI · React · TypeScript · Copilot Studio · Microsoft Graph API · Power Automate</p>
         </article>
       </div>
 
@@ -118,9 +121,12 @@
           </div>
           <p class="exp-role">Software Engineer · Bangalore, India</p>
           <ul class="exp-bullets">
-            <li>Owned design and Azure deployment of an employee transportation platform in React, TypeScript, Node.js, and Express with Azure SQL for <strong>5,000+ employees</strong> across five offices, replacing email-based booking and saving <strong>80+ admin hours per month</strong>.</li>
             <li>Engineered a role-based permissions API with <strong>10 permission levels</strong> governing access for 1,000+ tax professionals across 1,000+ client accounts and 10 teams, replacing manual access handling.</li>
+            <li>Integrated legacy .NET backend services with a new Node.js and Express permissions platform, replacing an API layer that couldn't handle access requests and had left gaps to be filled by hand.</li>
             <li>Cut <strong>p95 latency from 480ms to 330ms</strong> on a shared permissions API used by 6 downstream microservices through backend refactoring and query tuning, measured in Azure monitoring.</li>
+            <li>Owned design and Azure deployment of an employee transportation platform in React, TypeScript, Node.js, and Express with Azure SQL for <strong>5,000+ employees</strong> across five offices, replacing email-based booking and saving <strong>80+ admin hours per month</strong>.</li>
+            <li>Built three role-based portals for employees, admins, and the cab vendor, removing admin involvement from every booking step except address-change approvals.</li>
+            <li>Implemented ride pooling that groups employees from nearby pin codes into shared cabs with live trip tracking.</li>
             <li>Led a four-person internal applications team, mentoring three junior engineers and running a full knowledge transfer before departure.</li>
           </ul>
           <p class="exp-tech">React · TypeScript · Node.js · Express · .NET · Azure · Azure SQL · Power Automate</p>
